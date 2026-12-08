@@ -1,0 +1,265 @@
+/* ============================================================
+   LOGIN GATE — the site's entry point
+   Clean, minimal, professional treatment.
+   ============================================================ */
+
+.gate-body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(111, 134, 247, 0.05), transparent 55%),
+    var(--asphalt-950);
+}
+
+.gate-wrap {
+  width: 100%;
+  max-width: 780px;
+  position: relative;
+}
+
+
+/* ---- Header ---- */
+.gate-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-400);
+  margin-bottom: 16px;
+}
+
+.gate-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 4.4vw, 2.6rem);
+  line-height: 1.15;
+  margin: 0 0 12px;
+  letter-spacing: -0.01em;
+  color: var(--ink-100);
+}
+
+.gate-subtitle {
+  font-size: 14.5px;
+  color: var(--ink-400);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ---- Divider ---- */
+.gate-divider {
+  height: 1px;
+  max-width: 220px;
+  margin: 0 auto 36px;
+  background: linear-gradient(90deg, transparent, var(--asphalt-line), transparent);
+}
+
+/* ---- Ticket row ---- */
+.ticket-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 620px) {
+  .ticket-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ticket {
+  background: var(--asphalt-900);
+  border: 1px solid var(--asphalt-line);
+  border-radius: var(--radius-lg);
+  padding: 32px 28px 28px;
+  box-shadow: var(--shadow-panel);
+  opacity: 0;
+  animation: rise-in 0.5s ease forwards;
+  transition: border-color 0.2s ease;
+}
+
+.ticket-admin { animation-delay: 0.08s; }
+.ticket-user { animation-delay: 0.18s; }
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.ticket-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: var(--asphalt-800);
+  border: 1px solid var(--asphalt-line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-400);
+  margin-bottom: 20px;
+}
+.ticket-icon svg {
+  width: 21px;
+  height: 21px;
+}
+
+
+.ticket-role {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.15rem;
+  margin: 0 0 8px;
+  color: var(--ink-100);
+  letter-spacing: -0.01em;
+}
+
+.ticket-desc {
+  font-size: 13.5px;
+  color: var(--ink-400);
+  margin: 0 0 24px;
+  line-height: 1.55;
+  min-height: 42px;
+}
+
+.ticket-btn {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease, background 0.15s ease;
+}
+
+.ticket-btn-open {
+  background: var(--brand-gradient);
+  color: var(--asphalt-950);
+  box-shadow: 0 8px 20px -8px rgba(111, 134, 247, 0.5);
+}
+.ticket-btn-open:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+.ticket-btn-open:active {
+  transform: translateY(0px) scale(0.99);
+}
+.ticket-btn-open .arrow {
+  transition: transform 0.15s ease;
+}
+.ticket-btn-open:hover .arrow {
+  transform: translateX(3px);
+}
+
+/* Styled as an ordinary secondary button — nothing visually marks it
+   as disabled, it simply has no behaviour wired up behind it. */
+.ticket-btn-locked {
+  background: var(--asphalt-800);
+  color: var(--ink-300);
+  border: 1px solid var(--asphalt-line);
+}
+.ticket-btn-locked:hover {
+  border-color: var(--ink-600);
+  color: var(--ink-100);
+}
+
+/* ---- Footer ---- */
+
+/* ---- Auth panel (sign in / create account) ---- */
+.hidden { display: none !important; }
+
+.auth-panel {
+  max-width: 400px;
+  margin: 0 auto;
+  background: var(--asphalt-900);
+  border: 1px solid var(--asphalt-line);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-panel);
+  animation: rise-in 0.4s ease forwards;
+}
+
+
+.auth-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  margin: 0 0 18px;
+  color: var(--ink-100);
+}
+
+.auth-tabs {
+  display: flex;
+  gap: 6px;
+  background: var(--asphalt-800);
+  border-radius: var(--radius-md);
+  padding: 4px;
+  margin-bottom: 18px;
+}
+.auth-tab {
+  flex: 1;
+  padding: 9px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-400);
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.auth-tab.active {
+  background: var(--brand-gradient);
+  color: var(--asphalt-950);
+}
+
+.auth-field { margin-bottom: 14px; }
+.auth-field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ink-400);
+  margin-bottom: 5px;
+}
+.auth-field input {
+  width: 100%;
+  padding: 11px 12px;
+  background: var(--asphalt-950);
+  border: 1px solid var(--asphalt-line);
+  border-radius: var(--radius-sm);
+  color: var(--ink-100);
+  font-family: var(--font-body);
+  font-size: 14px;
+}
+.auth-field input:focus { border-color: var(--brand-indigo); }
+
+.auth-error {
+  color: var(--stop-red);
+  font-size: 13px;
+  min-height: 18px;
+  margin: 0 0 8px;
+}
+.auth-success {
+  color: var(--signal-green);
+  font-size: 13px;
+  margin: 0 0 8px;
+}
+.auth-success:empty { display: none; }
+
+/* ParkEase logo in the top-left corner of the sign-in page */
+.gate-brand { margin-bottom: 22px; }

@@ -1,0 +1,111 @@
+/* ============================================================
+   THEME — Shared design tokens for ParkEase
+   Palette: deep navy surfaces with blue and violet accents.
+   ============================================================ */
+
+:root {
+  /* -- Dark navy surfaces -- */
+  --asphalt-950: #0a0f1f;   /* page background */
+  --asphalt-900: #111a30;   /* cards, panels */
+  --asphalt-850: #15203a;   /* popups, level buttons, dropdowns */
+  --asphalt-800: #1a2744;
+  --asphalt-700: #26365f;
+  --asphalt-line: #2d3f6b;  /* borders and dividers */
+
+  /* -- Accents --
+     NOTE: the variable names are from the old yellow/green theme.
+     --line-yellow  = main accent (violet): buttons, booked spots, numbers
+     --signal-green = "available" blue: available spots, success text   */
+  --line-yellow: #9575f5;
+  --line-yellow-soft: #b8a6fa;
+  --line-yellow-dim: #453b86;
+  --signal-green: #3ea6ff;
+  --signal-green-dim: #1d4f87;
+  --stop-red: #ff5c5c;
+  --stop-red-dim: #7a2b2b;
+  --gate-blue: #e6ebff;     /* outline that highlights the "nearest spot" */
+
+  /* -- ParkEase brand gradient (blue → indigo → violet) -- */
+  --brand-blue: #3ea6ff;
+  --brand-indigo: #6f86f7;
+  --brand-violet: #9575f5;
+  --brand-gradient: linear-gradient(135deg, #3ea6ff 0%, #6f86f7 50%, #9575f5 100%);
+
+  /* -- Ink (text) -- */
+  --ink-100: #eef1fb;
+  --ink-300: #cbd3e6;
+  --ink-400: #97a3c0;
+  --ink-600: #6a7899;
+
+  /* -- Shape / elevation -- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --shadow-panel: 0 20px 60px -20px rgba(0, 0, 0, 0.6);
+  --shadow-soft: 0 8px 24px -8px rgba(0, 0, 0, 0.45);
+
+  /* -- Type -- */
+  --font-display: "Sora", "Segoe UI", sans-serif;
+  --font-body: "Inter", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Consolas", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--asphalt-950);
+  color: var(--ink-100);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--line-yellow);
+  color: var(--asphalt-950);
+}
+
+a {
+  color: inherit;
+}
+
+/* Visible keyboard focus, kept consistent across both pages */
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--line-yellow);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---- ParkEase logo + name (clickable, goes to the home page) ---- */
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink-100);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.01em;
+  transition: opacity 0.15s ease;
+}
+.brand-link:hover { opacity: 0.85; }
+.brand-logo { height: 30px; width: auto; display: block; }

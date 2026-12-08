@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ParkEase — Admin Console</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="admin-body">
+
+  <div class="topbar">
+    <a href="index.html" class="brand-link" aria-label="ParkEase — go to home page"><img src="logo.svg" class="brand-logo" alt="" /><span class="brand-name">ParkEase</span></a>
+    <div class="topbar-right">
+      <span class="topbar-role">Signed in as <strong id="signed-in-as">Admin</strong></span>
+      <a href="login.html" id="signout-link" class="topbar-back">Sign Out &rarr;</a>
+    </div>
+  </div>
+
+  <main class="admin-wrap">
+
+    <header class="admin-header">
+      <h1>Admin Console</h1>
+      <p class="admin-subtitle">Occupancy analytics &amp; booking oversight — all basement levels</p>
+      <p id="admin-status" class="admin-status"></p>
+    </header>
+
+    <div class="level-filter">
+      <label for="admin-level">Show:</label>
+      <select id="admin-level">
+        <option value="all">All basements</option>
+        <option value="1">Basement 1</option>
+        <option value="2">Basement 2</option>
+        <option value="3">Basement 3</option>
+      </select>
+    </div>
+
+    <section class="stat-grid" aria-label="Overview">
+      <div class="stat-card">
+        <span class="stat-card-label">Total Spots</span>
+        <span id="stat-total" class="stat-card-value">&mdash;</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-card-label">Available</span>
+        <span id="stat-available" class="stat-card-value stat-card-value-green">&mdash;</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-card-label">Booked</span>
+        <span id="stat-booked" class="stat-card-value stat-card-value-gold">&mdash;</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-card-label">Total Revenue</span>
+        <span id="stat-revenue" class="stat-card-value stat-card-value-gold">&mdash;</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="panel-title">Occupancy by Category</h2>
+      <div id="category-breakdown" class="category-breakdown"></div>
+    </section>
+
+    <section class="panel">
+      <h2 class="panel-title">Active Bookings</h2>
+
+      <div class="table-scroll">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Level</th>
+              <th>Spot</th>
+              <th>Category</th>
+              <th>Driver</th>
+              <th>Vehicle</th>
+              <th>Photo</th>
+              <th>Email</th>
+              <th>Slot</th>
+              <th>Duration</th>
+              <th>Amount</th>
+              <th>Booked At</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="bookings-body"></tbody>
+        </table>
+      </div>
+
+      <p id="bookings-empty" class="table-empty hidden">No active bookings yet.</p>
+    </section>
+
+  </main>
+
+  <script src="auth.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+{
+  "generatedAt": "2026-12-08T11:19:40+05:30",
+  "generatedOnPlatform": "win32",
+  "projectType": "webapp",
+  "setup": [
+    {
+      "command": "npm",
+      "args": ["ci"]
+    },
+    {
+      "command": "npm",
+      "args": ["ci"],
+      "cwd": "server"
+    }
+  ],
+  "assertions": [
+    {
+      "name": "tests-pass",
+      "kind": "process",
+      "command": "npm",
+      "args": ["test"],
+      "verificationMethod": "test-results",
+      "expected": "0",
+      "timeoutSeconds": 300
+    },
+    {
+      "name": "server-tests-pass",
+      "kind": "process",
+      "command": "npm",
+      "args": ["test"],
+      "cwd": "server",
+      "verificationMethod": "test-results",
+      "expected": "0",
+      "timeoutSeconds": 300
+    },
+    {
+      "name": "react-builds",
+      "kind": "process",
+      "command": "npm",
+      "args": ["run", "build"],
+      "verificationMethod": "exit-code",
+      "expected": "0",
+      "timeoutSeconds": 180
+    },
+    {
+      "name": "react-preview-serves",
+      "kind": "http-probe",
+      "startCommand": "npm",
+      "startArgs": ["start"],
+      "cwd": "server",
+      "env": {
+        "PORT": "3010"
+      },
+      "url": "http://localhost:3010/react-app/",
+      "verificationMethod": "http-status",
+      "expected": "200",
+      "timeoutSeconds": 120
+    },
+    {
+      "name": "home-page-serves",
+      "kind": "http-probe",
+      "startCommand": "npm",
+      "startArgs": ["start"],
+      "cwd": "server",
+      "env": {
+        "PORT": "3010"
+      },
+      "url": "http://localhost:3010/",
+      "verificationMethod": "http-status",
+      "expected": "200",
+      "timeoutSeconds": 120
+    },
+    {
+      "name": "login-page-serves",
+      "kind": "http-probe",
+      "startCommand": "npm",
+      "startArgs": ["start"],
+      "cwd": "server",
+      "env": {
+        "PORT": "3010"
+      },
+      "url": "http://localhost:3010/login.html",
+      "verificationMethod": "http-status",
+      "expected": "200",
+      "timeoutSeconds": 120
+    },
+    {
+      "name": "parking-route-serves-react",
+      "kind": "http-probe",
+      "startCommand": "npm",
+      "startArgs": ["start"],
+      "cwd": "server",
+      "env": {
+        "PORT": "3010"
+      },
+      "url": "http://localhost:3010/parking.html",
+      "verificationMethod": "output-contains",
+      "expected": "id=\"root\"",
+      "timeoutSeconds": 120
+    },
+    {
+      "name": "admin-route-serves-react",
+      "kind": "http-probe",
+      "startCommand": "npm",
+      "startArgs": ["start"],
+      "cwd": "server",
+      "env": {
+        "PORT": "3010"
+      },
+      "url": "http://localhost:3010/admin.html",
+      "verificationMethod": "output-contains",
+      "expected": "id=\"root\"",
+      "timeoutSeconds": 120
+    },
+    {
+      "name": "pricing-api-requires-auth",
+      "kind": "http-probe",
+      "startCommand": "npm",
+      "startArgs": ["start"],
+      "cwd": "server",
+      "env": {
+        "PORT": "3010"
+      },
+      "url": "http://localhost:3010/api/bookings/pricing",
+      "verificationMethod": "http-status",
+      "expected": "401",
+      "timeoutSeconds": 120
+    }
+  ]
+}

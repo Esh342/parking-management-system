@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ParkEase — Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="topbar">
+    <a href="index.html" class="brand-link" aria-label="ParkEase — go to home page"><img src="logo.svg" class="brand-logo" alt="" /><span class="brand-name">ParkEase</span></a>
+    <div class="topbar-right">
+      <span class="topbar-role">Signed in as <strong id="signed-in-as">Driver / User</strong></span>
+      <a href="login.html" id="signout-link" class="topbar-back">Sign Out &rarr;</a>
+    </div>
+  </div>
+
+  <h1>ParkEase</h1>
+  <p class="subtitle" id="level-subtitle">Basement Level 1 — Modeled on Elante Mall, Chandigarh</p>
+  <p class="field-hint">Basement 1 has the highest base fare and Basement 3 the lowest. At 65% occupancy, gate-adjacent spots cost ₹20 more per hour.</p>
+
+  <div class="level-tabs" id="level-tabs" role="tablist" aria-label="Choose a basement level">
+    <button class="level-tab" data-level="1" type="button" role="tab"><span class="level-name">Basement 1</span><span class="level-free" id="free-1"></span></button>
+    <button class="level-tab" data-level="2" type="button" role="tab"><span class="level-name">Basement 2</span><span class="level-free" id="free-2"></span></button>
+    <button class="level-tab" data-level="3" type="button" role="tab"><span class="level-name">Basement 3</span><span class="level-free" id="free-3"></span></button>
+  </div>
+
+  <div class="legend">
+    <span><i class="box available"></i> Available</span>
+    <span><i class="box booked"></i> Booked</span>
+  </div>
+
+  <div class="controls">
+    <label for="category-filter">Filter by category:</label>
+    <select id="category-filter">
+      <option value="all">All</option>
+      <option value="general">General</option>
+      <option value="reserved">Reserved</option>
+      <option value="ev">EV</option>
+      <option value="valet">Valet</option>
+    </select>
+  </div>
+
+  <div class="controls">
+    <button id="find-gateA-btn">Find Nearest Spot — Gate A</button>
+    <button id="find-gateB-btn">Find Nearest Spot — Gate B</button>
+  </div>
+
+  <div id="summary">Loading...</div>
+  <div id="status-message"></div>
+
+  <div id="parking-grid" class="grid"></div>
+
+  <!-- Modal used for both booking an available spot and viewing/releasing a booked spot -->
+  <div id="booking-modal" class="modal hidden">
+    <div class="modal-content">
+      <span id="modal-close" class="close-btn">&times;</span>
+
+      <div id="booking-view">
+        <h2>Book Spot <span id="modal-spot-number"></span></h2>
+        <p>Price: ₹<span id="modal-price"></span> / hour</p>
+        <p>Booking as <strong id="modal-email"></strong></p>
+
+        <form id="booking-form">
+          <label for="input-name">Name</label>
+          <input type="text" id="input-name" required />
+
+          <label for="input-vehicle">Vehicle Number</label>
+          <input type="text" id="input-vehicle" required />
+
+          <label for="input-duration">Duration (hours)</label>
+          <input type="number" id="input-duration" min="1" max="24" required />
+
+          <label for="input-photo">Vehicle photo <span class="field-hint">(car number must be clearly visible)</span></label>
+          <input type="file" id="input-photo" accept="image/jpeg,image/png,image/webp" required />
+          <img id="photo-preview" class="photo-preview hidden" alt="Selected vehicle photo" />
+
+          <p id="form-error" class="error"></p>
+
+          <button type="submit">Confirm Booking</button>
+        </form>
+      </div>
+
+      <div id="details-view" class="hidden">
+        <h2>Spot <span id="detail-spot-number"></span> — Booked</h2>
+        <p><strong>Slot:</strong> <span id="detail-slot"></span></p>
+        <div id="detail-owner-info">
+          <p><strong>Name:</strong> <span id="detail-name"></span></p>
+          <p><strong>Vehicle:</strong> <span id="detail-vehicle"></span></p>
+          <p><strong>Duration:</strong> <span id="detail-duration"></span> hr(s)</p>
+          <p><strong>Amount:</strong> ₹<span id="detail-amount"></span></p>
+          <p><strong>Booked At:</strong> <span id="detail-time"></span></p>
+          <p><strong>Vehicle photo:</strong></p>
+          <a id="detail-photo-link" class="photo-link" target="_blank" rel="noopener" title="Click to open the full photo">
+            <img id="detail-photo" class="detail-photo hidden" alt="Uploaded vehicle photo" />
+          </a>
+          <p class="field-hint" id="detail-photo-hint">Click the photo to open it.</p>
+        </div>
+        <p id="detail-other-note" class="hidden">This spot is reserved by another driver.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

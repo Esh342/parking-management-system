@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ParkEase — Elante Mall, Chandigarh</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <meta name="description" content="Real-time parking availability, instant booking and a staff console for the basement levels at Elante Mall." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="welcome.css" />
+</head>
+<body class="welcome-body">
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand-link" aria-label="ParkEase — go to home page"><img src="logo.svg" class="brand-logo" alt="" /><span class="brand-name">ParkEase</span></a>
+      <div class="nav-actions">
+        <a href="login.html" class="nav-cta nav-cta-ghost">Sign In</a>
+        <a href="login.html" class="nav-cta nav-cta-green">Login</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow">Elante Mall &middot; Tricity Parking Network</span>
+        <h1 class="hero-title">Real-time parking,<br />without the guesswork.</h1>
+        <p class="hero-subtitle">
+          A live map of every spot across three basement levels, instant booking with
+          per-hour billing, and a staff console for oversight &mdash; all in one
+          place.
+        </p>
+        <div class="hero-actions">
+          <a href="login.html" class="btn btn-primary">Get Started <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="preview-card">
+          <div class="preview-card-head">
+            <span>Live view</span>
+            <span class="preview-dot"></span>
+          </div>
+          <div class="preview-grid">
+            <div class="pv pv-a"></div><div class="pv pv-a"></div><div class="pv pv-b"></div><div class="pv pv-a"></div><div class="pv pv-a"></div><div class="pv pv-a"></div>
+            <div class="pv pv-a"></div><div class="pv pv-b"></div><div class="pv pv-a"></div><div class="pv pv-a"></div><div class="pv pv-a"></div><div class="pv pv-b"></div>
+            <div class="pv pv-a"></div><div class="pv pv-a"></div><div class="pv pv-a"></div><div class="pv pv-b"></div><div class="pv pv-a"></div><div class="pv pv-a"></div>
+            <div class="pv pv-b"></div><div class="pv pv-a"></div><div class="pv pv-a"></div><div class="pv pv-a"></div><div class="pv pv-a"></div><div class="pv pv-b"></div>
+          </div>
+          <div class="preview-legend">
+            <span><i class="dot dot-a"></i> Available</span>
+            <span><i class="dot dot-b"></i> Booked</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="stats" aria-label="System overview">
+    <div class="stats-inner">
+      <div class="stat"><span class="stat-num">150</span><span class="stat-label">Parking Spots</span></div>
+      <div class="stat"><span class="stat-num">2</span><span class="stat-label">Entry Gates</span></div>
+      <div class="stat"><span class="stat-num">4</span><span class="stat-label">Spot Categories</span></div>
+      <div class="stat"><span class="stat-num">3</span><span class="stat-label">Basement Levels</span></div>
+    </div>
+  </section>
+
+  <section class="features" aria-label="Key features">
+    <div class="features-inner">
+
+      <div class="feature">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3.5" y="3.5" width="7" height="7" rx="1.4" stroke="currentColor" stroke-width="1.6"/>
+            <rect x="13.5" y="3.5" width="7" height="7" rx="1.4" stroke="currentColor" stroke-width="1.6"/>
+            <rect x="3.5" y="13.5" width="7" height="7" rx="1.4" stroke="currentColor" stroke-width="1.6"/>
+            <rect x="13.5" y="13.5" width="7" height="7" rx="1.4" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+        </div>
+        <h3>Live Spot Map</h3>
+        <p>Every spot across Basement Levels 1 to 3, color-coded by category and status, updated the moment a booking changes.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 4H16L14 10.5H18L8.5 20L10.5 13H6.5L9 4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>Instant Booking</h3>
+        <p>Reserve an open spot in a few taps, with the amount calculated automatically from duration and hourly rate.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 21C12 21 19 14.6 19 9.8C19 5.94 15.87 3 12 3C8.13 3 5 5.94 5 9.8C5 14.6 12 21 12 21Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <circle cx="12" cy="9.6" r="2.4" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+        </div>
+        <h3>Nearest-Gate Finder</h3>
+        <p>One tap surfaces the closest available spot to Gate A or Gate B, so drivers spend less time circling.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 3.5L19 6.3V11C19 15.2 16 18.9 12 20.5C8 18.9 5 15.2 5 11V6.3L12 3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>Admin Console</h3>
+        <p>Occupancy analytics, revenue totals and full booking oversight for staff, separate from the driver view.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="welcome-footer">
+    <p>ParkEase &mdash; Elante Mall, Chandigarh</p>
+  </footer>
+
+</body>
+</html>

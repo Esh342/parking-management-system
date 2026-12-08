@@ -1,0 +1,389 @@
+/* ============================================================
+   DASHBOARD — ParkEase (Basement Level 1)
+   Uses tokens from theme.css. Every selector below is still
+   the exact one script.js targets — only the visual treatment
+   changed, not the structure or class/id names.
+   ============================================================ */
+
+body {
+  font-family: var(--font-body);
+  background:
+    radial-gradient(circle at 50% -10%, rgba(149, 117, 245, 0.05), transparent 45%),
+    var(--asphalt-950);
+  text-align: center;
+  padding: 0 20px 40px;
+  min-height: 100vh;
+}
+
+/* ---- Top bar ---- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 16px 4px 10px;
+  font-size: 13px;
+}
+
+.topbar-back {
+  color: var(--ink-400);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  letter-spacing: 0.02em;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.topbar-back:hover {
+  color: var(--line-yellow);
+  background: rgba(149, 117, 245, 0.08);
+}
+
+.topbar-role {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-400);
+}
+.topbar-role strong {
+  color: var(--signal-green);
+  font-weight: 500;
+}
+
+/* ---- Header ---- */
+h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
+  letter-spacing: 0.01em;
+  margin: 6px 0 0;
+  color: var(--ink-100);
+}
+
+.subtitle {
+  color: var(--ink-400);
+  margin: 6px 0 22px;
+  font-size: 14px;
+}
+
+/* ---- Legend ---- */
+.legend {
+  margin: 0 0 22px;
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  font-size: 13px;
+  color: var(--ink-300);
+}
+.legend .box {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  margin-right: 7px;
+  border-radius: 3px;
+  vertical-align: middle;
+}
+
+/* ---- Stats strip ---- */
+#summary {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--ink-300);
+  margin-bottom: 6px;
+  letter-spacing: 0.01em;
+}
+
+#status-message {
+  color: var(--line-yellow-soft);
+  min-height: 18px;
+  margin-bottom: 18px;
+  font-size: 13px;
+  font-family: var(--font-mono);
+}
+
+/* ---- Grid ---- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(10, 60px);
+  gap: 9px;
+  justify-content: center;
+  max-width: 900px;
+  margin: 0 auto 26px;
+  background: var(--asphalt-900);
+  border: 1px solid var(--asphalt-line);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  box-shadow: var(--shadow-panel);
+}
+
+@media (max-width: 700px) {
+  .grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+.spot {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--asphalt-950);
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+}
+.spot:hover {
+  transform: scale(1.06);
+  box-shadow: var(--shadow-soft);
+}
+
+.spot .category {
+  font-size: 8.5px;
+  font-weight: 400;
+  margin-top: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  opacity: 0.75;
+}
+
+.available { background-color: var(--signal-green); }
+.booked {
+  background-color: var(--line-yellow);
+  color: var(--asphalt-950);
+}
+
+.highlight {
+  outline: 3px solid var(--gate-blue);
+  outline-offset: 2px;
+}
+
+/* ---- Controls ---- */
+.controls {
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13.5px;
+  color: var(--ink-300);
+}
+
+.controls button {
+  padding: 9px 14px;
+  margin: 0;
+  background: var(--asphalt-800);
+  color: var(--ink-100);
+  border: 1px solid var(--asphalt-line);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  transition: border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+.controls button:hover {
+  border-color: var(--line-yellow-dim);
+  color: var(--line-yellow);
+  transform: translateY(-1px);
+}
+
+.controls select {
+  padding: 7px 10px;
+  margin-left: 4px;
+  background: var(--asphalt-800);
+  color: var(--ink-100);
+  border: 1px solid var(--asphalt-line);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 13px;
+}
+
+#revenue {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--signal-green);
+  margin-bottom: 22px;
+  font-size: 13.5px;
+}
+
+/* ---- Modal ---- */
+.modal {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(5, 8, 20, 0.72);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+.hidden { display: none; }
+
+.modal-content {
+  background: var(--asphalt-850);
+  border: 1px solid var(--asphalt-line);
+  padding: 26px;
+  border-radius: var(--radius-lg);
+  width: 320px;
+  text-align: left;
+  position: relative;
+  box-shadow: var(--shadow-panel);
+}
+
+.modal-content h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.3rem;
+  margin: 0 0 4px;
+}
+
+.modal-content p {
+  color: var(--ink-300);
+  font-size: 13.5px;
+}
+.modal-content p strong {
+  color: var(--ink-100);
+  font-weight: 500;
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px; right: 16px;
+  cursor: pointer;
+  font-size: 20px;
+  color: var(--ink-400);
+  transition: color 0.15s ease;
+}
+.close-btn:hover {
+  color: var(--stop-red);
+}
+
+#booking-form label {
+  display: block;
+  margin-top: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ink-400);
+}
+#booking-form input {
+  width: 100%;
+  padding: 9px 10px;
+  margin-top: 5px;
+  box-sizing: border-box;
+  background: var(--asphalt-900);
+  border: 1px solid var(--asphalt-line);
+  border-radius: var(--radius-sm);
+  color: var(--ink-100);
+  font-family: var(--font-body);
+  font-size: 14px;
+}
+#booking-form input:focus {
+  border-color: var(--line-yellow-dim);
+}
+
+#booking-form button, #release-btn {
+  margin-top: 18px;
+  width: 100%;
+  padding: 11px;
+  background: var(--line-yellow);
+  color: var(--asphalt-950);
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: filter 0.15s ease;
+}
+#booking-form button:hover, #release-btn:hover {
+  filter: brightness(1.06);
+}
+#release-btn {
+  background: var(--stop-red);
+  color: #2a0f0f;
+}
+
+.error {
+  color: var(--stop-red);
+  font-size: 12px;
+  min-height: 14px;
+  margin-top: 6px;
+}
+
+/* ---- Basement level tabs ---- */
+.level-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 0 auto 22px;
+}
+.level-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 130px;
+  padding: 10px 18px;
+  background: var(--asphalt-850);
+  border: 1px solid var(--asphalt-line);
+  border-radius: var(--radius-md);
+  color: var(--ink-300);
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.level-tab:hover { border-color: var(--line-yellow-dim); }
+.level-tab.active {
+  background: var(--line-yellow);
+  border-color: var(--line-yellow);
+  color: var(--asphalt-950);
+}
+.level-name { font-weight: 600; font-size: 14px; }
+.level-free { font-family: var(--font-mono); font-size: 11px; opacity: 0.8; }
+
+/* Brand on the left; "Signed in as…" with Sign Out underneath on the right */
+.topbar { align-items: flex-start; }
+.topbar-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  padding-top: 6px;
+}
+.topbar-right .topbar-back { padding: 4px 0 4px 10px; }
+
+/* ---- Vehicle photo (booking form + details) ---- */
+.field-hint { font-size: 11.5px; font-weight: 400; color: var(--ink-400); }
+#booking-form input[type="file"] { padding: 8px; font-size: 12.5px; cursor: pointer; }
+.photo-preview {
+  display: block;
+  max-width: 100%;
+  max-height: 150px;
+  margin: 10px 0 0;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--asphalt-line);
+  object-fit: cover;
+}
+.photo-link { display: inline-block; cursor: zoom-in; }
+.detail-photo {
+  display: block;
+  max-width: 100%;
+  max-height: 170px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--asphalt-line);
+  object-fit: cover;
+}
+.photo-link:hover .detail-photo { border-color: var(--line-yellow); }
+
+.photo-preview.hidden, .detail-photo.hidden { display: none; }
